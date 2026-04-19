@@ -32,13 +32,16 @@ class Sculpture(Artifact):
         self.material = material
         self.size = size
 
+    def is_old(self, limit=100):
+        return self.calculate_age() > limit
+
 #Új épület osztály hozzáadása
 
-    class Building(Artifact):
-        def __init__(self, name, date, material, size):
-            super().__init__(name, date)
-            self.material = material
-            self.size = size
+class Building(Artifact):
+    def __init__(self, name, date, material, location):
+        super().__init__(name, date)
+        self.material = material
+        self.location = location
 
     def is_old(self, limit=100):
         return self.calculate_age() > limit
